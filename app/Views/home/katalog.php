@@ -112,7 +112,7 @@ $isMember = (bool) ($isMember ?? false);
                 </article>
             <?php endforeach; ?>
         </div>
-        <div class="mt-6"><?= $pager->links('publicCatalog') ?></div>
+        <?= $pager->links('publicCatalog', 'tailwind_full') ?>
     <?php endif; ?>
 </section>
 <?= $this->endSection() ?>

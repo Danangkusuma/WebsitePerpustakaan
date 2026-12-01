@@ -55,5 +55,5 @@ helper('url');
     </div>
 </div>
 
-<div class="mt-5"><?= $pager->links() ?></div>
+<?= $pager->links('default', 'tailwind_full') ?>
 <?= $this->endSection() ?>

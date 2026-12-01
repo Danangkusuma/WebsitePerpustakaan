@@ -100,5 +100,5 @@ $showActions = $isAdmin || $isMember;
     </div>
 </div>
 
-<div class="mt-5"><?= $pager->links('books') ?></div>
+<?= $pager->links('books', 'tailwind_full') ?>
 <?= $this->endSection() ?>
