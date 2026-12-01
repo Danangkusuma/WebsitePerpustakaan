@@ -13,7 +13,7 @@ class FetchBooksApi extends BaseCommand
 {
     protected $group = 'Database';
     protected $name = 'books:fetch';
-    protected $description = 'Fetch at least 50 unique Informatics books from Google Books API.';
+    protected $description = 'Fill the catalog to at least 50 unique Informatics books.';
 
     private const API_URL = 'https://www.googleapis.com/books/v1/volumes';
     private const TARGET_BOOKS = 50;
@@ -27,6 +27,15 @@ class FetchBooksApi extends BaseCommand
         ['query' => 'computer networks', 'category' => 'Jaringan Komputer'],
         ['query' => 'software engineering', 'category' => 'Pemrograman'],
         ['query' => 'operating systems', 'category' => 'Sistem Operasi'],
+        ['query' => 'computer science', 'category' => 'Pemrograman'],
+        ['query' => 'data structures algorithms', 'category' => 'Pemrograman'],
+        ['query' => 'web development', 'category' => 'Pemrograman'],
+        ['query' => 'network security', 'category' => 'Jaringan Komputer'],
+        ['query' => 'database systems', 'category' => 'Basis Data'],
+        ['query' => 'linux operating system', 'category' => 'Sistem Operasi'],
+        ['query' => 'artificial intelligence', 'category' => 'Pemrograman'],
+        ['query' => 'computer architecture', 'category' => 'Sistem Operasi'],
+        ['query' => 'software design', 'category' => 'Pemrograman'],
     ];
 
     public function run(array $params): int
@@ -53,10 +62,11 @@ class FetchBooksApi extends BaseCommand
             $existingIsbns[$this->normalizeIsbn((string) $row['isbn'])] = true;
         }
 
+        $booksToSave = max(0, self::TARGET_BOOKS - $db->table('books')->countAllResults());
         $saved = 0;
 
         foreach (self::QUERIES as $queryConfig) {
-            for ($page = 0; $page < self::MAX_PAGES_PER_QUERY && $saved < self::TARGET_BOOKS; $page++) {
+            for ($page = 0; $page < self::MAX_PAGES_PER_QUERY && $saved < $booksToSave; $page++) {
                 try {
                     $payload = $this->fetchPage($apiKey, $queryConfig['query'], $page * self::RESULTS_PER_PAGE);
                 } catch (RuntimeException $exception) {
@@ -106,9 +116,9 @@ class FetchBooksApi extends BaseCommand
                     $existingIsbns[$isbn] = true;
                     $saved++;
                     $terminalTitle = preg_replace('/[\x00-\x1F\x7F]/u', ' ', $bookData['judul']) ?? $bookData['judul'];
-                    CLI::write(sprintf('[%d/%d] %s — %s', $saved, self::TARGET_BOOKS, $isbn, $terminalTitle), 'green');
+                    CLI::write(sprintf('[%d/%d] %s — %s', $saved, $booksToSave, $isbn, $terminalTitle), 'green');
 
-                    if ($saved >= self::TARGET_BOOKS) {
+                    if ($saved >= $booksToSave) {
                         break;
                     }
                 }
@@ -119,7 +129,7 @@ class FetchBooksApi extends BaseCommand
         CLI::write('Buku baru disimpan: ' . $saved);
         CLI::write('Total buku dalam database: ' . $totalBooks);
 
-        if ($saved < self::TARGET_BOOKS) {
+        if ($totalBooks < self::TARGET_BOOKS) {
             CLI::error('Google Books API hanya menghasilkan ' . $saved . ' buku baru yang memenuhi syarat; target 50 belum tercapai.');
 
             return EXIT_ERROR;
