@@ -1,0 +1,56 @@
+<?php
+
+helper('form');
+helper('url');
+
+$errors = isset($validation) ? $validation->getErrors() : ($errors ?? []);
+?>
+<?= $this->extend('layouts/main') ?>
+
+<?= $this->section('content') ?>
+<section class="mx-auto max-w-2xl">
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Ubah Kategori</h1>
+        <p class="mt-1 text-sm text-slate-600">Perbarui nama kategori atau kode rak.</p>
+    </div>
+
+    <div class="rounded-lg border border-slate-200 bg-white p-6">
+        <?php if (isset($errors['form'])): ?>
+            <div class="mb-5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+                <?= esc($errors['form']) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="<?= esc(site_url('admin/categories/' . $category['id']), 'attr') ?>" method="post" novalidate>
+            <?= csrf_field() ?>
+            <input name="_method" type="hidden" value="PUT">
+            <div class="mb-4">
+                <label class="mb-1 block text-sm font-medium text-slate-700" for="nama_kategori">Nama kategori</label>
+                <input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                       id="nama_kategori" name="nama_kategori" type="text" maxlength="100" required
+                       value="<?= esc($category['nama_kategori'] ?? '', 'attr') ?>">
+                <?php if (isset($errors['nama_kategori'])): ?>
+                    <p class="mt-1 text-sm text-red-700"><?= esc($errors['nama_kategori']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div class="mb-6">
+                <label class="mb-1 block text-sm font-medium text-slate-700" for="kode_rak">Kode rak</label>
+                <input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                       id="kode_rak" name="kode_rak" type="text" maxlength="20" required
+                       value="<?= esc($category['kode_rak'] ?? '', 'attr') ?>">
+                <?php if (isset($errors['kode_rak'])): ?>
+                    <p class="mt-1 text-sm text-red-700"><?= esc($errors['kode_rak']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <button class="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                        type="submit">Simpan Perubahan</button>
+                <a class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                   href="<?= esc(site_url('admin/categories'), 'attr') ?>">Batal</a>
+            </div>
+        </form>
+    </div>
+</section>
+<?= $this->endSection() ?>
