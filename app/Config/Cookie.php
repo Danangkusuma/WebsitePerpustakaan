@@ -104,4 +104,12 @@ class Cookie extends BaseConfig
      * @see https://tools.ietf.org/html/rfc2616#section-2.2
      */
     public bool $raw = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $baseURL = strtolower(trim((string) env('APP_BASE_URL', '')));
+        $this->secure = ENVIRONMENT === 'production' && str_starts_with($baseURL, 'https://');
+    }
 }
