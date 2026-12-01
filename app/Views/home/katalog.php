@@ -16,16 +16,16 @@ $isMember = (bool) ($isMember ?? false);
         <p class="mt-2 text-sm leading-6 text-slate-600">Cari berdasarkan judul, penulis, atau ISBN, lalu filter koleksi menurut kategori.</p>
     </div>
 
-    <form class="mb-6 grid gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_15rem_auto_auto]" action="<?= esc(site_url('katalog'), 'attr') ?>" method="get">
+    <form class="mb-6 flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:flex-row sm:items-end" action="<?= esc(site_url('katalog'), 'attr') ?>" method="get">
         <div>
             <label class="sr-only" for="catalog-search">Cari buku</label>
-            <input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            <input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 sm:w-64"
                    id="catalog-search" name="q" type="search" value="<?= esc($search, 'attr') ?>"
                    placeholder="Judul, penulis, atau ISBN">
         </div>
         <div>
             <label class="sr-only" for="catalog-category">Kategori</label>
-            <select class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            <select class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 sm:w-56"
                     id="catalog-category" name="category_id">
                 <option value="">Semua kategori</option>
                 <?php foreach ($categories as $category): ?>
@@ -36,9 +36,9 @@ $isMember = (bool) ($isMember ?? false);
                 <?php endforeach; ?>
             </select>
         </div>
-        <button class="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700" type="submit">Cari</button>
+        <button class="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto" type="submit">Cari</button>
         <?php if ($search !== '' || $selectedCategory !== null): ?>
-            <a class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            <a class="w-full rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
                href="<?= esc(site_url('katalog'), 'attr') ?>">Reset</a>
         <?php endif; ?>
     </form>
@@ -49,7 +49,7 @@ $isMember = (bool) ($isMember ?? false);
             <p class="mt-1 text-sm text-slate-600">Ubah kata pencarian atau pilih kategori lain.</p>
         </div>
     <?php else: ?>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             <?php foreach ($books as $book): ?>
                 <?php
                 $title = (string) ($book['judul'] ?? '');
@@ -92,16 +92,16 @@ $isMember = (bool) ($isMember ?? false);
                             </span>
                             <span class="text-xs text-slate-600"><?= esc((string) $availableStock) ?> eksemplar tersedia</span>
                         </div>
-                        <div class="mt-4 flex gap-2">
-                            <a class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                        <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+                            <a class="w-full flex-1 rounded-md border border-slate-300 px-3 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
                                href="<?= esc(site_url('katalog/' . $book['id']), 'attr') ?>">Detail</a>
                             <?php if (! $isLoggedIn): ?>
-                                <a class="flex-1 rounded-md bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-blue-700"
+                                <a class="w-full flex-1 rounded-md bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto"
                                    href="<?= esc(site_url('login'), 'attr') ?>">Pinjam</a>
                             <?php elseif ($isMember && $availableStock > 0): ?>
-                                <form class="flex-1" action="<?= esc(site_url('books/' . $book['id'] . '/borrow'), 'attr') ?>" method="post">
+                                <form class="w-full flex-1 sm:w-auto" action="<?= esc(site_url('books/' . $book['id'] . '/borrow'), 'attr') ?>" method="post">
                                     <?= csrf_field() ?>
-                                    <button class="w-full rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700" type="submit">Pinjam</button>
+                                    <button class="w-full rounded-md bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" type="submit">Pinjam</button>
                                 </form>
                             <?php else: ?>
                                 <span class="flex-1 rounded-md border border-slate-200 px-3 py-2 text-center text-sm font-medium text-slate-400"

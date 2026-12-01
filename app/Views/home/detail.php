@@ -16,8 +16,8 @@ $availableStock = (int) ($book['stok_tersedia'] ?? 0);
 <?= $this->section('content') ?>
 <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
     <a class="text-sm font-medium text-blue-700 hover:text-blue-800" href="<?= esc(site_url('katalog'), 'attr') ?>">Kembali ke katalog</a>
-    <article class="mt-5 grid gap-8 rounded-lg border border-slate-200 bg-white p-5 sm:p-8 md:grid-cols-[15rem_1fr]">
-        <div class="flex min-h-72 items-center justify-center rounded-md border border-slate-200 bg-slate-100 p-4">
+    <article class="mt-5 grid grid-cols-1 gap-6 rounded-lg border border-slate-200 bg-white p-4 sm:p-6 md:grid-cols-3 md:gap-6 lg:gap-8 lg:p-8">
+        <div class="flex min-h-64 items-center justify-center rounded-md border border-slate-200 bg-slate-100 p-4 md:col-span-1">
             <?php if ($hasCover): ?>
                 <img class="max-h-96 w-full object-contain"
                      src="<?= esc($coverUrl, 'attr') ?>"
@@ -27,7 +27,7 @@ $availableStock = (int) ($book['stok_tersedia'] ?? 0);
                      aria-label="<?= esc('Sampul tidak tersedia untuk ' . $title, 'attr') ?>">Buku</div>
             <?php endif; ?>
         </div>
-        <div>
+        <div class="min-w-0 md:col-span-2">
             <p class="text-sm font-semibold uppercase tracking-wide text-blue-700"><?= esc($book['nama_kategori'] ?? '') ?></p>
             <h1 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl"><?= esc($title) ?></h1>
             <p class="mt-2 text-base text-slate-600"><?= esc($book['penulis'] ?? '') ?></p>
@@ -43,11 +43,11 @@ $availableStock = (int) ($book['stok_tersedia'] ?? 0);
                 </div>
                 <div>
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">ISBN</dt>
-                    <dd class="mt-1 text-sm text-slate-800"><?= esc($book['isbn'] ?? '') ?></dd>
+                    <dd class="mt-1 break-all text-sm text-slate-800"><?= esc($book['isbn'] ?? '') ?></dd>
                 </div>
                 <div>
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Lokasi rak</dt>
-                    <dd class="mt-1 text-sm text-slate-800"><?= esc($book['kode_rak'] ?? '') ?></dd>
+                    <dd class="mt-1 break-words text-sm text-slate-800"><?= esc($book['kode_rak'] ?? '') ?></dd>
                 </div>
                 <div>
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Ketersediaan</dt>
@@ -64,12 +64,12 @@ $availableStock = (int) ($book['stok_tersedia'] ?? 0);
 
             <div class="mt-6">
                 <?php if (! $isLoggedIn): ?>
-                    <a class="inline-flex rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                    <a class="inline-flex w-full justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto"
                        href="<?= esc(site_url('login'), 'attr') ?>">Masuk untuk meminjam</a>
                 <?php elseif ($isMember && $availableStock > 0): ?>
                     <form action="<?= esc(site_url('books/' . $book['id'] . '/borrow'), 'attr') ?>" method="post">
                         <?= csrf_field() ?>
-                        <button class="rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" type="submit">Pinjam buku</button>
+                        <button class="w-full rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto" type="submit">Pinjam buku</button>
                     </form>
                 <?php elseif ($isMember): ?>
                     <p class="text-sm font-medium text-slate-600">Stok buku sedang habis.</p>

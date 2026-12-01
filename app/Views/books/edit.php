@@ -9,13 +9,13 @@ $formData = $formData ?? [];
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<section class="mx-auto max-w-3xl">
+<section class="mx-auto w-full max-w-3xl">
     <div class="mb-6">
         <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Ubah Buku</h1>
         <p class="mt-1 text-sm text-slate-600">Stok tersedia akan disesuaikan dengan jumlah buku yang sedang dipinjam.</p>
     </div>
 
-    <div class="rounded-lg border border-slate-200 bg-white p-6">
+    <div class="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
         <?php if (isset($errors['form'])): ?>
             <div class="mb-5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
                 <?= esc($errors['form']) ?>
@@ -111,7 +111,7 @@ $formData = $formData ?? [];
                     <p class="mt-1 text-sm text-red-700"><?= esc($errors['cover_url']) ?></p>
                 <?php endif; ?>
                 <?php if (! empty($formData['cover_url'])): ?>
-                    <img class="mt-3 max-h-64 rounded border border-slate-200 object-contain"
+                    <img class="mt-3 max-h-64 max-w-full rounded border border-slate-200 object-contain"
                          src="<?= esc($formData['cover_url'], 'attr') ?>" alt="Sampul buku">
                 <?php endif; ?>
             </div>
@@ -126,10 +126,10 @@ $formData = $formData ?? [];
                 <?php endif; ?>
             </div>
 
-            <div class="flex flex-wrap gap-3">
-                <button class="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <button class="w-full rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto"
                         type="submit">Simpan Perubahan</button>
-                <a class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                <a class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
                    href="<?= esc(site_url('admin/books'), 'attr') ?>">Batal</a>
             </div>
         </form>

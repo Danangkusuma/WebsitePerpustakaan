@@ -10,6 +10,7 @@
 
 body {
     height: 100%;
+    overflow-x: hidden;
     background: var(--main-bg-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     color: var(--main-text-color);
@@ -37,6 +38,7 @@ p.lead {
     max-width: 75rem;
     margin: 0 auto;
     padding: 1rem;
+    box-sizing: border-box;
 }
 .header {
     background: var(--light-bg-color);
@@ -156,6 +158,37 @@ p.lead {
 table {
     width: 100%;
     overflow: hidden;
+}
+@media (max-width: 640px) {
+    h1.headline {
+        margin-top: 30%;
+        font-size: 3rem;
+    }
+    .header .container {
+        padding: 1rem;
+    }
+    .header h1 {
+        font-size: 1.75rem;
+        overflow-wrap: anywhere;
+    }
+    .header p {
+        font-size: 1rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .tabs a:link,
+    .tabs a:visited {
+        padding: 0 0.6rem;
+    }
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
 }
 th {
     text-align: left;

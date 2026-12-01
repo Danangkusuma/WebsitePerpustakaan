@@ -6,19 +6,19 @@ helper('url');
 
 <?= $this->section('content') ?>
 <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_0.7fr] md:items-center md:py-20 lg:px-8">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[1.3fr_0.7fr] md:items-center md:py-20 lg:px-8">
         <div>
             <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Layanan perpustakaan digital</p>
-            <h1 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 class="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
                 Kelola koleksi dan peminjaman dalam satu sistem.
             </h1>
             <p class="mt-5 max-w-2xl text-base leading-7 text-slate-600">
                 WebsitePerpustakaan membantu pengelola menjaga inventaris tetap teratur dan memudahkan anggota menemukan buku serta memantau peminjaman.
             </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-                <a class="rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a class="w-full rounded-md bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto"
                    href="<?= esc(site_url('katalog'), 'attr') ?>">Jelajahi Katalog</a>
-                <a class="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                <a class="w-full rounded-md border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
                    href="<?= esc(site_url('about'), 'attr') ?>">Tentang Sistem</a>
             </div>
         </div>
@@ -39,7 +39,7 @@ helper('url');
         <h2 id="statistics-title" class="text-lg font-semibold text-slate-900">Ringkasan perpustakaan</h2>
         <p class="mt-1 text-sm text-slate-600">Statistik koleksi dan keanggotaan terkini.</p>
     </div>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         <article class="rounded-lg border border-slate-200 bg-white p-5">
             <p class="text-sm font-medium text-slate-600">Total judul</p>
             <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-950"><?= esc(number_format((int) $statistics['total_books'], 0, ',', '.')) ?></p>
@@ -60,7 +60,7 @@ helper('url');
 </section>
 
 <section class="border-y border-slate-200 bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
                 <h2 class="text-xl font-semibold tracking-tight text-slate-900">Enam buku terbaru</h2>
@@ -75,7 +75,7 @@ helper('url');
                 <p class="mt-1 text-sm text-slate-600">Buku akan tampil di sini setelah katalog diperbarui.</p>
             </div>
         <?php else: ?>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
                 <?php foreach ($latestBooks as $book): ?>
                     <?php
                     $title = (string) ($book['judul'] ?? '');

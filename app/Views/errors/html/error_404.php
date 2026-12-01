@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc(lang('Errors.pageNotFound')) ?></title>
 
     <style>
@@ -16,7 +17,9 @@
             margin-left: -73px;
         }
         body {
-            height: 100%;
+            min-height: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
             background: #fafafa;
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             color: #777;
@@ -31,9 +34,10 @@
             color: #222;
         }
         .wrap {
-            max-width: 1024px;
-            margin: 5rem auto;
-            padding: 2rem;
+            width: min(100% - 2rem, 1024px);
+            margin: clamp(2rem, 10vh, 5rem) auto;
+            padding: clamp(1.25rem, 5vw, 2rem);
+            box-sizing: border-box;
             background: #fff;
             text-align: center;
             border: 1px solid #efefef;

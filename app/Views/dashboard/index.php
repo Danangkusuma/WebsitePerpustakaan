@@ -38,17 +38,16 @@ $statistics = [
         </a>
     </div>
 
-    <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
-        <div class="overflow-x-auto">
+    <div class="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white">
             <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
                 <thead class="bg-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-600">
                     <tr>
-                        <th class="px-5 py-3" scope="col">Kode Transaksi</th>
+                        <th class="whitespace-nowrap px-5 py-3" scope="col">Kode Transaksi</th>
                         <?php if ($isAdmin): ?>
                             <th class="px-5 py-3" scope="col">Peminjam</th>
                         <?php endif; ?>
                         <th class="px-5 py-3" scope="col">Judul Buku</th>
-                        <th class="px-5 py-3" scope="col">Tanggal Pinjam</th>
+                        <th class="whitespace-nowrap px-5 py-3" scope="col">Tanggal Pinjam</th>
                         <th class="px-5 py-3" scope="col">Status</th>
                     </tr>
                 </thead>
@@ -82,7 +81,6 @@ $statistics = [
                     <?php endif; ?>
                 </tbody>
             </table>
-        </div>
     </div>
 </section>
 <?= $this->endSection() ?>

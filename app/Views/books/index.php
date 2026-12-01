@@ -21,21 +21,20 @@ $showActions = $isAdmin || $isMember;
     <?php endif; ?>
 </div>
 
-<form class="mb-5 flex flex-wrap gap-2" action="<?= esc(site_url($isAdmin ? 'admin/books' : 'books'), 'attr') ?>" method="get">
+<form class="mb-5 flex flex-col gap-2 sm:flex-row" action="<?= esc(site_url($isAdmin ? 'admin/books' : 'books'), 'attr') ?>" method="get">
     <label class="sr-only" for="book-search">Cari buku</label>
     <input class="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
            id="book-search" name="q" type="search" value="<?= esc($search, 'attr') ?>"
            placeholder="Judul, penulis, atau ISBN">
-    <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+    <button class="w-full rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 sm:w-auto"
             type="submit">Cari</button>
     <?php if ($search !== ''): ?>
-        <a class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+        <a class="w-full rounded-md px-3 py-2.5 text-center text-sm font-medium text-slate-600 hover:bg-slate-100 sm:w-auto"
            href="<?= esc(site_url($isAdmin ? 'admin/books' : 'books'), 'attr') ?>">Hapus pencarian</a>
     <?php endif; ?>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
-    <div class="overflow-x-auto">
+<div class="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead class="bg-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-600">
                 <tr>
@@ -44,7 +43,7 @@ $showActions = $isAdmin || $isMember;
                     <th class="px-5 py-3" scope="col">ISBN</th>
                     <th class="px-5 py-3" scope="col">Stok</th>
                     <?php if ($showActions): ?>
-                        <th class="px-5 py-3 text-right" scope="col">Tindakan</th>
+                        <th class="whitespace-nowrap px-5 py-3 text-right" scope="col">Tindakan</th>
                     <?php endif; ?>
                 </tr>
             </thead>
@@ -58,7 +57,7 @@ $showActions = $isAdmin || $isMember;
                 <?php else: ?>
                     <?php foreach ($books as $book): ?>
                         <tr>
-                            <td class="px-5 py-4">
+                            <td class="whitespace-nowrap px-5 py-4">
                                 <p class="font-medium text-slate-900"><?= esc($book['judul']) ?></p>
                                 <p class="mt-1 text-slate-600"><?= esc($book['penulis']) ?></p>
                             </td>
@@ -97,7 +96,6 @@ $showActions = $isAdmin || $isMember;
                 <?php endif; ?>
             </tbody>
         </table>
-    </div>
 </div>
 
 <?= $pager->links('books', 'tailwind_full') ?>

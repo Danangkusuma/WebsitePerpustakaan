@@ -4,7 +4,7 @@ $pager->setSurroundCount(2);
 $buttonClass = 'px-3.5 py-2 rounded-md bg-white text-slate-700 border border-slate-300 hover:bg-slate-100';
 ?>
 <nav aria-label="Navigasi Halaman" class="mt-8 flex items-center justify-center">
-    <ul class="inline-flex items-center gap-1.5 text-sm">
+    <ul class="flex flex-wrap items-center justify-center gap-1.5 px-4 text-sm">
         <?php if ($pager->hasPreviousPage()): ?>
             <li>
                 <a href="<?= esc($pager->getFirst(), 'attr') ?>" class="<?= esc($buttonClass, 'attr') ?>" aria-label="Halaman pertama">Awal</a>

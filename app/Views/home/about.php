@@ -15,7 +15,7 @@ helper('url');
     </div>
 </section>
 
-<section class="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:px-8">
+<section class="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-8 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
     <article class="rounded-lg border border-slate-200 bg-white p-6">
         <h2 class="text-lg font-semibold text-slate-900">Tujuan digitalisasi</h2>
         <p class="mt-3 text-sm leading-6 text-slate-600">
@@ -38,7 +38,7 @@ helper('url');
         </p>
     </article>
 
-    <article class="rounded-lg border border-slate-200 bg-white p-6 md:col-span-2">
+    <article class="rounded-lg border border-slate-200 bg-white p-5 sm:p-6 md:col-span-2 lg:col-span-3">
         <h2 class="text-lg font-semibold text-slate-900">Kontak dan jam operasional</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
