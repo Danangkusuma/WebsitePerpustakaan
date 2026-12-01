@@ -175,7 +175,10 @@ class Database extends Config
         'charset'     => 'utf8',
         'DBCollat'    => '',
         'swapPre'     => '',
-        'encrypt'     => false,
+        'encrypt'     => [
+                        'ssl_ca'     => '/etc/ssl/certs/ca-certificates.crt',
+                        'ssl_verify' => true,
+                        ],
         'compress'    => false,
         'strictOn'    => true,
         'failover'    => [],
