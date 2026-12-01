@@ -217,6 +217,13 @@ class Database extends Config
             'DB_PORT',
             env('database.default.port', $this->default['port'])
         );
+        $host = (string) $this->default['hostname'];
+        if ($host !== 'localhost' && $host !== '127.0.0.1') {
+            $this->default['encrypt'] = [
+                'ssl_ca'     => '/etc/ssl/certs/ca-certificates.crt',
+                'ssl_verify' => true,
+            ];
+        }
         $this->default['DBDebug'] = ENVIRONMENT !== 'production';
 
         // Ensure that we always set the database group to 'tests' if
