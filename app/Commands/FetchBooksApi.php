@@ -18,7 +18,7 @@ class FetchBooksApi extends BaseCommand
     private const API_URL = 'https://www.googleapis.com/books/v1/volumes';
     private const TARGET_BOOKS = 50;
     private const RESULTS_PER_PAGE = 40;
-    private const MAX_PAGES_PER_QUERY = 5;
+    private const MAX_PAGES_PER_QUERY = 10;
 
     private const QUERIES = [
         ['query' => 'subject:computers', 'category' => 'Pemrograman'],
